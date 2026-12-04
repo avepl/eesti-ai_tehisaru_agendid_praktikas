@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Eesti imetajad – tervitus</title>
+<style>
+  :root {
+    --mets: #1f4d36;
+    --mets-hele: #2f6b4a;
+    --leht: #7fb069;
+    --koor: #e7dcc4;
+    --taust: #f4f1e8;
+    --tekst: #24312a;
+    --hall: #5d6b62;
+    --kaart: #ffffff;
+    --varjutis: 0 8px 24px rgba(31, 77, 54, 0.12);
+    --raduus: 16px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background: var(--taust);
+    color: var(--tekst);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Tervitus ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 72px 24px 96px;
+    text-align: center;
+    color: #fff;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,0.12), transparent 45%),
+      radial-gradient(circle at 80% 0%, rgba(127,176,105,0.5), transparent 50%),
+      linear-gradient(160deg, var(--mets) 0%, var(--mets-hele) 60%, #3c7d56 100%);
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 70px;
+    background: var(--taust);
+    clip-path: polygon(0 100%, 100% 100%, 100% 30%, 75% 60%, 50% 20%, 25% 55%, 0 15%);
+  }
+
+  .hero h1 {
+    margin: 0 0 12px;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    letter-spacing: 0.5px;
+  }
+
+  .hero p {
+    max-width: 620px;
+    margin: 0 auto;
+    font-size: clamp(1rem, 2.2vw, 1.2rem);
+    color: #e4efe6;
+  }
+
+  .badge {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 999px;
+    color: #eaf5ec;
+  }
+
+  /* ---------- Sisu ---------- */
+  main {
+    max-width: 1100px;
+    margin: -40px auto 0;
+    padding: 0 24px 72px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .intro {
+    background: var(--kaart);
+    border-radius: var(--raduus);
+    padding: 28px 32px;
+    box-shadow: var(--varjutis);
+    margin-bottom: 32px;
+  }
+
+  .intro h2 { margin-top: 0; color: var(--mets); }
+
+  .intro p { color: var(--hall); margin-bottom: 0; }
+
+  /* ---------- Otsing ---------- */
+  .search-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .search-box {
+    position: relative;
+    flex: 1 1 280px;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 14px 16px 14px 44px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--tekst);
+    background: var(--kaart);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    box-shadow: var(--varjutis);
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .search-box input:focus { border-color: var(--leht); }
+
+  .search-box::before {
+    content: "";
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    transform: translateY(-50%);
+    border: 2px solid var(--hall);
+    border-radius: 50%;
+  }
+
+  .search-box::after {
+    content: "";
+    position: absolute;
+    left: 30px;
+    top: 50%;
+    width: 8px;
+    height: 2px;
+    transform: translateY(6px) rotate(45deg);
+    background: var(--hall);
+  }
+
+  .count {
+    color: var(--hall);
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  /* ---------- Kaardid ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--kaart);
+    border-radius: var(--raduus);
+    padding: 0;
+    overflow: hidden;
+    box-shadow: var(--varjutis);
+    border-top: 5px solid var(--leht);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(31, 77, 54, 0.18);
+  }
+
+  .card img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background: #dfe7da;
+  }
+
+  .card-body {
+    padding: 18px 22px 22px;
+  }
+
+  .card .photo-credit {
+    margin: 12px 0 0;
+    font-size: 0.7rem;
+    line-height: 1.4;
+    color: var(--hall);
+  }
+
+  .photo-credit a {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  .card h3 {
+    margin: 0 0 2px;
+    font-size: 1.2rem;
+    color: var(--mets);
+  }
+
+  .card .latin {
+    display: block;
+    margin-bottom: 10px;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--hall);
+  }
+
+  .card p {
+    margin: 0 0 12px;
+    font-size: 0.95rem;
+    color: #3b4740;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #eef4ea;
+    color: var(--mets);
+  }
+
+  .empty {
+    display: none;
+    padding: 40px;
+    text-align: center;
+    color: var(--hall);
+    background: var(--kaart);
+    border-radius: var(--raduus);
+    box-shadow: var(--varjutis);
+  }
+
+  footer {
+    text-align: center;
+    padding: 32px 24px 48px;
+    color: var(--hall);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 480px) {
+    .hero { padding: 56px 20px 84px; }
+    .intro { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <span class="badge">Tere tulemast</span>
+    <h1>Eesti imetajad</h1>
+    <p>Avasta metsade, soode ja rannikute asukaid – suurimast põdrast väikseima siilini.</p>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>Metsa ja looduse rahvas</h2>
+      <p>
+        Eesti loodus on liigirikas: siin elab nii suuri metsloomi kui ka väikeseid
+        salapäraseid ööloomi. See leht tutvustab valikut Eesti imetajaid.
+        Failis olevad andmed on mõeldud näitlikuks õppematerjaliks.
+      </p>
+    </section>
+
+    <div class="search-wrap">
+      <div class="search-box">
+        <label for="otsing" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Otsi imetajat nime järgi</label>
+        <input id="otsing" type="search" placeholder="Otsi imetajat nime järgi…" autocomplete="off" />
+      </div>
+      <span class="count" id="loend"></span>
+    </div>
+
+    <section class="grid" id="grid" aria-live="polite"></section>
+    <p class="empty" id="tuhi">Sellise nimega imetajat ei leitud. Proovi teist nime.</p>
+  </main>
+
+  <footer>
+    Näidisandmed õppeotstarbel · Eesti imetajad<br />
+    Pildid: Wikimedia Commons (CC BY / CC BY-SA), autorid on märgitud iga pildi juurde.
+  </footer>
+
+<script>
+  const imetajad = [
+    {
+      nimi: "Põder",
+      ladina: "Alces alces",
+      kirjeldus: "Eesti suurim metsloom, keda kohtab soistes metsades. Isastel on suured lamedad sarved.",
+      sildid: ["Mets", "Suurim"],
+      pilt: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Alaska_moose.jpg/500px-Alaska_moose.jpg",
+      autor: "Paxson Woelber",
+      litsents: "CC BY-SA 4.0",
+      fail: "Alaska_moose.jpg"
+    },
+    {
+      nimi: "Hunt",
+      ladina: "Canis lupus",
+      kirjeldus: "Sotsiaalne kiskja, kes elab karjas. Eestis on hunt kaitstud liik.",
+      sildid: ["Kiskja", "Kari"],
+      pilt: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Eurasian_wolf_2.jpg/500px-Eurasian_wolf_2.jpg",
+      autor: "Mas3cf",
+      litsents: "CC BY-SA 4.0",
+      fail: "Eurasian_wolf_2.jpg"
+    },
+    {
+      nimi: "Rebane",
+      ladina: "Vulpes vulpes",
+      kirjeldus: "Kaval ja kohanemisvõimeline väikekiskja, keda näeb nii metsas kui linna servas.",
+      sildid: ["Kiskja", "Levinud"],
+      pilt: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg/500px-Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_%284%C3%973%29.jpg",
+      autor: "ClaudiaTen",
+      litsents: "CC BY-SA 4.0",
+      fail: "Portrait_of_a_red_fox_in_Rautas_fjällurskog_(4×3).jpg"
+    },
+    {
+      nimi: "Pruunkaru",
+      ladina: "Ursus arctos",
+      kirjeldus: "Eesti suurim kiskja, kes magab talveund ja toitub mitmekesiselt.",
+      sildid: ["Kiskja", "Talveuni"],
+      pilt: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/2010-kodiak-bear-1.jpg/500px-2010-kodiak-bear-1.jpg",
+      autor: "Yathin S Krishnappa",
+      litsents: "CC BY-SA 3.0",
+      fail: "2010-kodiak-bear-1.jpg"
+    },
+    {
+      nimi: "Metskits",
+      ladina: "Capreolus capreolus",
+      kirjeldus: "Väike sõraline, kes elab metsaservades ja põldude lähedal.",
+      sildid: ["Sõraline", "Mets"],
+      pilt: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Roe_deer_%28Capreolus_capreolus%29_young_male_Cumnor.jpg/500px-Roe_deer_%28Capreolus_capreolus%29_young_male_Cumnor.jpg",
+      autor: "Charles J. Sharp",
+      litsents: "CC BY-SA 4.0",
+      fail: "Roe_deer_(Capreolus_capreolus)_young_male_Cumnor.jpg"
+    },
+    {
+      nimi: "Ilves",
+      ladina: "Lynx lynx",
+      kirjeldus: "Salapärane metsakass, kelle tunnuseks on tuttid kõrvadel ja lühike saba.",
+      sildid: ["Kiskja", "Harv"],
+      pilt: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Lynx_Nationalpark_Bayerischer_Wald_01.jpg/500px-Lynx_Nationalpark_Bayerischer_Wald_01.jpg",
+      autor: "Aconcagua",
+      litsents: "CC BY-SA 3.0",
+      fail: "Lynx_Nationalpark_Bayerischer_Wald_01.jpg"
+    },
+    {
+      nimi: "Kobras",
+      ladina: "Castor fiber",
+      kirjeldus: "Looduse insener, kes ehitab tammepaise ja mõjutab veekogude elu.",
+      sildid: ["Näriline", "Vesi"],
+      pilt: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Beaver_pho34.jpg/500px-Beaver_pho34.jpg",
+      autor: "Per Harald Olsen",
+      litsents: "CC BY-SA 3.0",
+      fail: "Beaver_pho34.jpg"
+    },
+    {
+      nimi: "Orav",
+      ladina: "Sciurus vulgaris",
+      kirjeldus: "Vilgas puuline näriline, kes kogub sügisel pähkleid ja seenevarusid.",
+      sildid: ["Näriline", "Mets"],
+      pilt: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Squirrel_posing.jpg/500px-Squirrel_posing.jpg",
+      autor: "Peter Trimming",
+      litsents: "CC BY 2.0",
+      fail: "Squirrel_posing.jpg"
+    },
+    {
+      nimi: "Siil",
+      ladina: "Erinaceus europaeus",
+      kirjeldus: "Okastega väikeimetaja, kes tegutseb öösiti ja magab talvel talveund.",
+      sildid: ["Väike", "Öine"],
+      pilt: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Erinaceus_europaeus_LC0119.jpg/500px-Erinaceus_europaeus_LC0119.jpg",
+      autor: "Jörg Hempel",
+      litsents: "CC BY-SA 2.0 de",
+      fail: "Erinaceus_europaeus_LC0119.jpg"
+    },
+    {
+      nimi: "Hallhüljes",
+      ladina: "Halichoerus grypus",
+      kirjeldus: "Läänemere rannikute suur mereloom, keda sageli näeb kividel puhkamas.",
+      sildid: ["Meri", "Rannik"],
+      pilt: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Focas_grises_%28Halichoerus_grypus%29%2C_playa_de_Horsey%2C_Norfolk%2C_Inglaterra%2C_2022-11-20%2C_DD_11.jpg/500px-Focas_grises_%28Halichoerus_grypus%29%2C_playa_de_Horsey%2C_Norfolk%2C_Inglaterra%2C_2022-11-20%2C_DD_11.jpg",
+      autor: "Diego Delso",
+      litsents: "CC BY-SA 4.0",
+      fail: "Focas_grises_(Halichoerus_grypus),_playa_de_Horsey,_Norfolk,_Inglaterra,_2022-11-20,_DD_11.jpg"
+    }
+  ];
+
+  const grid = document.getElementById("grid");
+  const loend = document.getElementById("loend");
+  const tuhi = document.getElementById("tuhi");
+  const otsing = document.getElementById("otsing");
+
+  function kaart(loom) {
+    const sildid = loom.sildid
+      .map((s) => '<span class="tag">' + s + "</span>")
+      .join("");
+    const link =
+      "https://commons.wikimedia.org/wiki/File:" +
+      encodeURIComponent(loom.fail).replace(/%2F/g, "/");
+    return (
+      '<article class="card">' +
+        '<img src="' + loom.pilt + '" alt="' + loom.nimi + '" loading="lazy" width="500" height="333" />' +
+        '<div class="card-body">' +
+          "<h3>" + loom.nimi + "</h3>" +
+          '<span class="latin">' + loom.ladina + "</span>" +
+          "<p>" + loom.kirjeldus + "</p>" +
+          '<div class="tags">' + sildid + "</div>" +
+          '<p class="photo-credit">Foto: <a href="' + link + '" target="_blank" rel="noopener">' +
+            loom.autor + "</a> · " + loom.litsents + " · Wikimedia Commons</p>" +
+        "</div>" +
+      "</article>"
+    );
+  }
+
+  function kuva(nimekiri) {
+    grid.innerHTML = nimekiri.map(kaart).join("");
+    tuhi.style.display = nimekiri.length === 0 ? "block" : "none";
+    loend.textContent = "Näitan " + nimekiri.length + " imetajat";
+  }
+
+  function filtreeri() {
+    const ots = otsing.value.trim().toLowerCase();
+    const tulemus = imetajad.filter((l) =>
+      l.nimi.toLowerCase().includes(ots)
+    );
+    kuva(tulemus);
+  }
+
+  otsing.addEventListener("input", filtreeri);
+  kuva(imetajad);
+</script>
+</body>
+</html>
